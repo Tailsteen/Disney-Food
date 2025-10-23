@@ -1,0 +1,229 @@
+/*  General Styles */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #E6E6FA;
+  color: #4b2c5e;
+  line-height: 1.6;
+}
+
+header {
+  text-align: center;
+  background: linear-gradient(to right, #d7b4f3, #b58edc);
+  color: white;
+  padding: 2rem 1rem;
+  border-bottom: 4px solid #9c6ade;
+}
+
+header h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.2rem;
+  text-shadow: 3px 3px 0px #8B4789, 6px 6px 0px rgba(0,0,0,0.1);
+  letter-spacing: 2px;
+}
+
+/* container for the images */
+#aboutme .photo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+#aboutme h2 {
+  text-align: center;
+  font-family: 'Pacifico', cursive;
+  font-size: 2.0rem;
+  color: #9370DB;
+  text-shadow: 3px 3px 0px #E6E6FA, 5px 5px 0px rgba(0,0,0,0.1);
+  letter-spacing: 3px;
+}
+/* responsive images: flex to fill row, but keep a minimum size */
+#aboutme .photo-row img {
+  flex: 1 1 160px;      /* grow | shrink | base width */
+  width: 100%;
+  height: 160px;        /* consistent visual row height */
+  object-fit: cover;    /* preserve aspect ratio and fill box */
+  border-radius: 6px;
+  display: block;
+}
+
+/* disable hover transform for this section (keeps your existing rule) */
+#aboutme .food-card:hover {
+  transform: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* larger screens: larger image boxes */
+@media (min-width: 900px) {
+  #aboutme .photo-row img {
+    height: 300px;
+    flex-basis: 220px;
+  }
+}
+
+/* very small screens: two images per row */
+@media (max-width: 420px) {
+  #aboutme .photo-row img {
+    height: 140px;
+    flex-basis: 45%;
+  }
+}
+
+.main-nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 1rem;
+  font-weight: 600;
+}
+
+.main-nav a:hover {
+  text-decoration: underline;
+}
+
+.park-nav a {
+  color : #7851A9;
+  text-decoration: none;
+  margin: 0 1 rem;
+  font-weight: 600;
+}
+.park-nav a:hover {
+  text-decoration: underline;
+}
+
+/* Food Gallery */
+#foods {
+  padding: 2rem;
+  text-align: center;
+}
+
+#foods h2 {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.5rem;
+  color: #7B3FF2;
+  text-shadow: 3px 3px 0px #D8BFD8, 5px 5px 0px rgba(0,0,0,0.1);
+  letter-spacing: 3px;
+}
+
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.food-card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.food-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(123, 63, 242, 0.3);
+}
+
+.food-card img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto; /* centers the image in the card given*/
+}
+
+/* Locations */
+#locations {
+  background: #DCD0FF;
+  padding: 2rem;
+  text-align: center;
+}
+
+#locations h2 {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.5rem;
+  color: #6A0DAD;
+  text-shadow: 3px 3px 0px #E6E6FA, 5px 5px 0px rgba(0,0,0,0.1);
+  letter-spacing: 3px;
+}
+
+.map {
+  width: 80%;
+  max-width: 500px;
+  border-radius: 20px;
+  margin-top: 1rem;
+}
+
+/* About Section */
+#about {
+  padding: 2rem;
+  text-align: center;
+}
+
+#about h2 {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.5rem;
+  color: #9370DB;
+  text-shadow: 3px 3px 0px #E6E6FA, 5px 5px 0px rgba(0,0,0,0.1);
+  letter-spacing: 3px;
+}
+
+/*  Footer */
+footer {
+  text-align: center;
+  padding: 1rem;
+  background: #b58edc;
+  color: white;
+}
+
+/*  Popup Styles */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: none; /* Hidden by default */
+  justify-content: center;
+  align-items: center;
+  overflow-y: auto; /* <-- lets you scroll if content is too tall */
+  z-index: 1000;
+}
+
+.popup-content {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 600px;
+  width: 90%;
+  margin: 40px auto; /* gives space around edges when scrolling */
+  position: relative;
+}
+
+.popup-content img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+
+.popup-content img {
+  max-width: 100%;
+  height: auto;
+  margin-top: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+html {
+  scroll-behavior: smooth;
+}
